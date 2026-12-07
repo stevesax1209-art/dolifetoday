@@ -1,0 +1,91 @@
+/* Sense Suite marketing pages (sense-suite + the four tool pages). */
+:root { --ss-teal: #20B2AA; --ss-gold: #E8B84B; --ss-gold-bright: #F3CC66; }
+
+.ss-hero { position: relative; overflow: hidden; background: var(--gradient-hero); padding-block: 4rem 3.5rem; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.ss-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 55% at 20% 40%, rgba(32,178,170,0.2) 0%, transparent 65%); pointer-events: none; }
+.ss-hero .container { position: relative; max-width: 1080px; }
+.ss-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem; align-items: center; }
+@media (min-width: 900px) { .ss-hero-grid { grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); } }
+.ss-pill { display: inline-flex; gap: .5rem; padding: .5rem .9rem; border: 1px solid rgba(232,184,75,.4); background: rgba(232,184,75,.12); color: var(--ss-gold-bright); font-size: .9rem; font-weight: 800; border-radius: 999px; margin-bottom: 1.25rem; }
+.ss-hero h1 { font-size: clamp(1.6rem, 7vw, 3.4rem); font-weight: 900; line-height: 1.05; letter-spacing: -.02em; color: var(--color-white); margin: 0; overflow-wrap: anywhere; }
+.ss-lead { max-width: 640px; margin: 1.25rem 0 0; font-size: clamp(1.1rem, 1.5vw, 1.25rem); line-height: 1.65; color: var(--color-text-muted); }
+.ss-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.ss-actions .btn { min-height: 48px; }
+.ss-trust { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 1.25rem 0 0; padding: 0; list-style: none; color: var(--color-text-muted); font-size: .98rem; }
+.ss-trust li::before { content: '\2713'; color: var(--ss-teal); font-weight: 900; margin-right: .4rem; }
+
+.ss-crumbs { font-size: .9rem; color: var(--color-text-muted); margin-bottom: 1rem; }
+.ss-crumbs a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+.ss-section { padding-block: 3.5rem; }
+.ss-section + .ss-section { border-top: 1px solid rgba(255,255,255,.06); }
+.ss-section h2 { font-size: clamp(1.6rem, 3.5vw, 2.3rem); font-weight: 900; letter-spacing: -.01em; margin: 0 0 .75rem; }
+.ss-section h3 { font-weight: 800; }
+.ss-section .ss-sub { color: var(--color-text-muted); font-size: 1.1rem; line-height: 1.6; max-width: 680px; margin: 0 0 2rem; }
+.ss-prose { max-width: 760px; }
+.ss-prose p, .ss-prose li { color: var(--color-text-muted); font-size: 1.08rem; line-height: 1.7; }
+.ss-prose p { margin: 0 0 1rem; }
+.ss-prose strong { color: var(--color-white); }
+.ss-prose a, .ss-card a.ss-more { color: var(--ss-teal); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+
+.ss-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+.ss-card { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: 16px; padding: 1.4rem; }
+.ss-card h3 { margin: 0 0 .4rem; font-size: 1.2rem; font-weight: 800; }
+.ss-card p { margin: 0; color: var(--color-text-muted); line-height: 1.55; font-size: 1.02rem; }
+.ss-card p + p { margin-top: .6rem; }
+.ss-card .ss-tag { display: inline-block; font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--ss-teal); margin-bottom: .5rem; }
+.ss-card ul { margin: .6rem 0 0; padding-left: 1.1rem; color: var(--color-text-muted); line-height: 1.55; }
+
+.ss-tool { display: flex; flex-direction: column; gap: .75rem; }
+.ss-tool img { width: 100%; max-width: 240px; align-self: center; border-radius: 18px; border: 1px solid rgba(255,255,255,.12); }
+
+.ss-split { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; align-items: start; }
+@media (min-width: 860px) { .ss-split { grid-template-columns: minmax(0, 1.4fr) minmax(0, .6fr); } }
+.ss-shots { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.ss-shot { margin: 0; max-width: 280px; width: 100%; }
+.ss-shot img { display: block; width: 100%; height: auto; border-radius: 22px; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 18px 40px rgba(0,0,0,.35); }
+.ss-shot figcaption { margin-top: .6rem; font-size: .9rem; color: var(--color-text-muted); text-align: center; line-height: 1.45; }
+
+.ss-steps { counter-reset: ss-step; list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; }
+.ss-steps li { counter-increment: ss-step; position: relative; padding: 1.1rem 1.2rem 1.1rem 3.6rem; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: 14px; line-height: 1.6; color: var(--color-text-muted); }
+.ss-steps li::before { content: counter(ss-step); position: absolute; left: 1.1rem; top: 1.05rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--ss-teal); color: #061521; font-weight: 900; display: grid; place-items: center; }
+.ss-steps strong { color: var(--color-white); display: block; margin-bottom: .2rem; }
+
+.ss-measures { width: 100%; border-collapse: collapse; font-size: 1rem; }
+.ss-measures th, .ss-measures td { text-align: left; padding: .8rem .9rem; border-bottom: 1px solid rgba(255,255,255,.1); vertical-align: top; line-height: 1.5; }
+.ss-measures th { font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-muted); }
+.ss-measures td:first-child { font-weight: 800; white-space: nowrap; }
+.ss-measures td { color: var(--color-text-muted); }
+.ss-measures td:first-child { color: var(--color-white); }
+.ss-table-wrap { overflow-x: auto; }
+
+.ss-plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; align-items: stretch; }
+.ss-plan { display: flex; flex-direction: column; gap: .9rem; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: 18px; padding: 1.6rem; }
+.ss-plan.ss-featured { border-color: var(--ss-gold); box-shadow: 0 0 0 1px var(--ss-gold) inset; }
+.ss-plan h3 { margin: 0; font-size: 1.3rem; font-weight: 900; }
+.ss-price { font-size: 2.2rem; font-weight: 900; line-height: 1; }
+.ss-price small { font-size: 1rem; font-weight: 600; color: var(--color-text-muted); }
+.ss-alt { color: var(--color-text-muted); font-size: .95rem; margin-top: .35rem; }
+.ss-plan ul { list-style: none; padding: 0; margin: 0; display: grid; gap: .5rem; flex: 1; }
+.ss-plan li { position: relative; padding-left: 1.6rem; line-height: 1.5; font-size: 1.02rem; }
+.ss-plan li::before { content: '\2713'; position: absolute; left: 0; color: var(--ss-teal); font-weight: 900; }
+.ss-plan .btn { width: 100%; justify-content: center; min-height: 48px; }
+.ss-note { margin-top: 1.25rem; padding: 1rem 1.2rem; border-radius: 14px; background: rgba(232,184,75,.1); border: 1px solid rgba(232,184,75,.35); line-height: 1.55; }
+.ss-safety { padding: 1rem 1.2rem; border-radius: 14px; background: rgba(239,68,68,.08); border: 1px solid rgba(239,68,68,.35); line-height: 1.6; margin: 1.5rem 0; }
+
+.ss-faq details { border-bottom: 1px solid rgba(255,255,255,.1); padding: 1rem 0; }
+.ss-faq summary { cursor: pointer; font-weight: 800; font-size: 1.1rem; }
+.ss-faq p { color: var(--color-text-muted); line-height: 1.6; margin: .6rem 0 0; }
+
+.ss-cta-band { text-align: center; }
+.ss-cta-band .ss-actions { justify-content: center; }
+.ss-cta-band p { color: var(--color-text-muted); font-size: 1.1rem; max-width: 620px; margin: 0 auto; line-height: 1.6; }
+
+.ss-disclaimer { font-size: .95rem; color: var(--color-text-muted); line-height: 1.55; max-width: 760px; }
+
+/* "Measure it yourself" callout used on other dolifetoday.com pages. */
+.ss-callout { display: grid; gap: .6rem; margin: 2rem 0; padding: 1.3rem 1.4rem; border-radius: 16px; background: linear-gradient(135deg, rgba(32,178,170,.14), rgba(232,184,75,.08)); border: 1px solid rgba(32,178,170,.4); }
+.ss-callout .ss-callout-kicker { font-size: .8rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ss-teal); }
+.ss-callout h3 { margin: 0; font-size: 1.25rem; font-weight: 900; }
+.ss-callout p { margin: 0; color: var(--color-text-muted); line-height: 1.6; }
+.ss-callout a.btn { justify-self: start; min-height: 44px; }

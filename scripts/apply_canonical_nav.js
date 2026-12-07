@@ -12,7 +12,7 @@ const path = require('path');
 const PUBLIC_DIR = path.resolve(__dirname, '..', 'public');
 
 // -------- canonical header --------
-const CANONICAL_HEADER = `<header class="site-header" role="banner" data-canonical-nav="v5">
+const CANONICAL_HEADER = `<header class="site-header" role="banner" data-canonical-nav="v6">
     <nav class="nav-inner" aria-label="Main navigation">
       <a href="/" class="nav-logo" aria-label="Doing Life Today - Home">
         <div class="nav-logo-mark" aria-hidden="true">DL</div>
@@ -35,6 +35,7 @@ const CANONICAL_HEADER = `<header class="site-header" role="banner" data-canonic
             <li role="none"><a href="/theclub#download" role="menuitem">Join The Club<small>Download &amp; sign up free</small></a></li>
             <li role="none"><a href="/parkinsons-daily-check-in" role="menuitem">Daily Check-In<small>Track how you're doing</small></a></li>
             <li role="none"><a href="/parkinsons-symptom-tracker" role="menuitem">Symptom Tracker<small>Log symptoms over time</small></a></li>
+            <li role="none"><a href="/sense-suite" role="menuitem">Sense Suite<small>Measure voice, movement &amp; thinking</small></a></li>
             <li role="none"><a href="/clinical-trial-match" role="menuitem">Clinical Trial Match<small>Find trials near you</small></a></li>
             <li role="none"><a href="/inner-circle" role="menuitem">Inner Circle<small>Deeper community experiences</small></a></li>
           </ul>
@@ -105,7 +106,7 @@ const CANONICAL_HEADER = `<header class="site-header" role="banner" data-canonic
     </nav>
   </header>`;
 
-const CANONICAL_MOBILE_NAV = `<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" data-canonical-nav="v4">
+const CANONICAL_MOBILE_NAV = `<nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" data-canonical-nav="v5">
     <details class="mobile-nav-group">
       <summary>About</summary>
       <a href="/about">About Doing Life Today</a>
@@ -119,6 +120,7 @@ const CANONICAL_MOBILE_NAV = `<nav class="mobile-nav" id="mobile-nav" aria-label
       <a href="/theclub#download">Join The Club</a>
       <a href="/parkinsons-daily-check-in">Daily Check-In</a>
       <a href="/parkinsons-symptom-tracker">Symptom Tracker</a>
+      <a href="/sense-suite">Sense Suite</a>
       <a href="/clinical-trial-match">Clinical Trial Match</a>
       <a href="/inner-circle">Inner Circle</a>
     </details>
@@ -231,7 +233,7 @@ for (const file of files) {
   // If already at the current canonical version, skip. Bump the version
   // string in CANONICAL_HEADER (data-canonical-nav="vN") whenever the
   // shape of the nav changes so all pages get re-written.
-  if (before.includes('data-canonical-nav="v5"')) {
+  if (before.includes('data-canonical-nav="v6"')) {
     alreadyCanonical++;
     continue;
   }
