@@ -45,7 +45,10 @@
         { "source": "/living-with-parkinsonrs-podcast", "destination": "/living-with-parkinsons-podcast", "type": 301 },
         { "source": "/doing-life-today-communicator-awards-2026", "destination": "/bryce-perry-communicator-awards-2026", "type": 301 },
         { "source": "/communicator-awards-2026", "destination": "/bryce-perry-communicator-awards-2026", "type": 301 },
-        { "source": "/communicator-awards", "destination": "/bryce-perry-communicator-awards-2026", "type": 301 }
+        { "source": "/communicator-awards", "destination": "/bryce-perry-communicator-awards-2026", "type": 301 },
+        { "source": "/digital-innovator-of-the-year-2026", "destination": "/digital-healthcare-platform-of-the-year-2026", "type": 301 },
+        { "source": "/business-transformation-awards-2026", "destination": "/digital-healthcare-platform-of-the-year-2026", "type": 301 },
+        { "source": "/ceo-monthly-awards-2026", "destination": "/digital-healthcare-platform-of-the-year-2026", "type": 301 }
       ],
       "rewrites": [
         { "source": "/exchange/provider/**/claim", "destination": "/exchange-claim.html" },
