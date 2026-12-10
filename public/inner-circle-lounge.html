@@ -325,6 +325,36 @@
       margin-top: 0.35rem;
       font-weight: 600;
     }
+    .meeting.is-live {
+      border-color: rgba(239, 68, 68, 0.75);
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.35), 0 0 32px rgba(239, 68, 68, 0.35);
+    }
+    .meeting.is-live::before { background: linear-gradient(90deg, #ef4444 0%, var(--ic-gold) 100%); }
+    .meeting .live-pill {
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+      margin: 0 0 0.75rem 0.6rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .meeting .live-pill::before {
+      content: '';
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #fff;
+      animation: icLivePulse 1.4s ease-in-out infinite;
+    }
+    .meeting.is-live .live-pill { display: inline-flex; }
+    .meeting.is-live .countdown { color: #fca5a5; font-weight: 800; }
+    .meeting.is-live .btn-primary { animation: icLiveGlow 1.6s ease-in-out infinite; }
+    @keyframes icLivePulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+    @keyframes icLiveGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); } 50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); } }
     .meeting-detail {
       display: grid;
       grid-template-columns: auto 1fr;
@@ -850,11 +880,11 @@
 
       <!-- ── Morning Call ────────────────────────────── -->
       <article class="meeting" data-meeting-id="82516320883" data-hour="11" data-minute="30" data-duration="90">
-        <div class="meeting-badge">Morning · Monthly</div>
+        <div class="meeting-badge">Morning · Monthly</div><span class="live-pill">Live now</span>
         <h3>Inner Circle Monthly Live Call with Bryce</h3>
         <div class="meeting-when">
           <span class="next-line" data-next-line>Loading next date…</span>
-          <span class="cadence-line">Second Tuesday of every month · 11:30 AM-1:00 PM Manitoba time (MBT)</span>
+          <span class="cadence-line">Monthly · 11:30 AM-1:00 PM Manitoba time (MBT)</span>
           <span class="countdown" data-countdown></span>
         </div>
         <dl class="meeting-detail">
@@ -878,11 +908,11 @@
 
       <!-- ── Evening Call ────────────────────────────── -->
       <article class="meeting" data-meeting-id="86837368354" data-hour="19" data-minute="0" data-duration="90">
-        <div class="meeting-badge">Evening · Monthly</div>
+        <div class="meeting-badge">Evening · Monthly</div><span class="live-pill">Live now</span>
         <h3>Inner Circle Evening Call with Bryce</h3>
         <div class="meeting-when">
           <span class="next-line" data-next-line>Loading next date…</span>
-          <span class="cadence-line">Second Tuesday of every month · 7:00 PM-8:30 PM Manitoba time (MBT)</span>
+          <span class="cadence-line">Monthly · 7:00 PM-8:30 PM Manitoba time (MBT)</span>
           <span class="countdown" data-countdown></span>
         </div>
         <dl class="meeting-detail">
@@ -1057,7 +1087,9 @@
       function unlock() {
         gate.classList.add('hidden');
         lounge.classList.remove('hidden');
-        renderNextOccurrences();
+        // Deferred: on auto-unlock this runs before the call-schedule code
+        // further down has been set up.
+        setTimeout(startCallUpdates, 0);
       }
 
       function isUnlocked() {
@@ -1226,25 +1258,35 @@
         });
       }
 
-      // ── Compute next occurrence: second Tuesday of the month, Manitoba time ──
-      // Both calls are on the second Tuesday at their hour in Manitoba Time
-      // (MBT). Manitoba stays on UTC-5 all year (no clock changes since
-      // Nov 1 2026), so the UTC instant is simply hour + 5.
-      const MBT_UTC_OFFSET_HOURS = 5;
-      function secondTuesday(y, m) {
-        const firstDow = new Date(Date.UTC(y, m, 1)).getUTCDay();
-        return 1 + ((2 - firstDow + 7) % 7) + 7;
-      }
-      function nextOccurrenceMBT(hour, minute) {
-        const now = new Date();
-        for (let addMonths = 0; addMonths < 3; addMonths++) {
-          const first = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + addMonths, 1));
-          const y = first.getUTCFullYear();
-          const m = first.getUTCMonth();
-          const start = Date.UTC(y, m, secondTuesday(y, m), hour + MBT_UTC_OFFSET_HOURS, minute);
-          if (start > now.getTime()) return new Date(start);
+      // ── Call times come from The Club's Inner Circle events ──
+      // So this page always matches The Club (Bryce reschedules there) and the
+      // card lights up from 10 minutes before a call until it ends. Cards are
+      // matched by Zoom meeting ID (data-meeting-id).
+      const IC_CALLS_URL = 'https://us-central1-pcn---new.cloudfunctions.net/innerCircleCalls';
+      const LIVE_LEAD_MS = 10 * 60 * 1000;
+      let icCalls = null;      // null = not loaded yet, [] = loaded (maybe empty)
+      let icCallsFailed = false;
+      let icRefreshTimer = null;
+
+      async function loadClubCalls() {
+        try {
+          const r = await fetch(IC_CALLS_URL, { cache: 'no-store' });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const data = await r.json();
+          icCalls = Array.isArray(data.calls) ? data.calls : [];
+          icCallsFailed = false;
+        } catch (e) {
+          icCallsFailed = true;
+          if (!icCalls) icCalls = [];
         }
-        return null;
+      }
+
+      function nextCallFor(card) {
+        if (!icCalls) return null;
+        const id = card.dataset.meetingId;
+        const now = Date.now();
+        const match = icCalls.find(c => c.meetingId === id && c.endAt > now);
+        return match ? { start: new Date(match.startAt), end: new Date(match.endAt) } : null;
       }
 
       // Shown in the member's own time zone. Manitoba browsers label UTC-5
@@ -1278,16 +1320,43 @@
       }
 
       function renderNextOccurrences() {
+        const now = Date.now();
         document.querySelectorAll('.meeting').forEach(el => {
-          const hour = parseInt(el.dataset.hour, 10);
-          const minute = parseInt(el.dataset.minute, 10);
-          const d = nextOccurrenceMBT(hour, minute);
           const nextEl = el.querySelector('[data-next-line]');
           const cdEl = el.querySelector('[data-countdown]');
-          if (!d) { nextEl.textContent = 'Next date coming soon'; return; }
-          nextEl.textContent = 'Next: ' + fmtDate(d);
-          cdEl.textContent = fmtCountdown(d);
+          if (!icCalls) { nextEl.textContent = 'Loading next date…'; cdEl.textContent = ''; return; }
+          const call = nextCallFor(el);
+          const live = !!call && now >= call.start.getTime() - LIVE_LEAD_MS && now < call.end.getTime();
+          el.classList.toggle('is-live', live);
+          if (!call) {
+            nextEl.textContent = icCallsFailed
+              ? 'Check the Events page in The Club for the next date'
+              : 'Next date coming soon';
+            cdEl.textContent = '';
+            return;
+          }
+          nextEl.textContent = (live ? 'Today: ' : 'Next: ') + fmtDate(call.start);
+          cdEl.textContent = now >= call.start.getTime()
+            ? 'Happening now — tap Join Zoom Now'
+            : live ? 'Starting ' + fmtCountdown(call.start) + ' — you can join now' : fmtCountdown(call.start);
         });
+      }
+
+      async function refreshCalls() {
+        await loadClubCalls();
+        renderNextOccurrences();
+      }
+
+      function startCallUpdates() {
+        renderNextOccurrences();
+        refreshCalls();
+        if (icRefreshTimer) return;
+        // Re-check the Club every 5 min; re-draw countdowns / live state every 30s.
+        let ticks = 0;
+        icRefreshTimer = setInterval(() => {
+          ticks++;
+          if (ticks % 10 === 0) refreshCalls(); else renderNextOccurrences();
+        }, 30 * 1000);
       }
 
       // ── ICS download ─────────────────────────────────
@@ -1311,7 +1380,6 @@
           'DTSTAMP:' + toIcsUtc(new Date()),
           'DTSTART:' + toIcsUtc(start),
           'DTEND:' + toIcsUtc(end),
-          'RRULE:FREQ=MONTHLY;BYDAY=2TU;COUNT=12',
           'SUMMARY:' + escape(title),
           'DESCRIPTION:' + escape(description),
           'URL:' + escape(url),
@@ -1337,11 +1405,10 @@
         const btn = e.target.closest('[data-ics]');
         if (!btn) return;
         const card2 = btn.closest('.meeting');
-        const hour2 = parseInt(card2.dataset.hour, 10);
-        const minute = parseInt(card2.dataset.minute, 10);
-        const durationMin = parseInt(card2.dataset.duration, 10) || 60;
-        const start = nextOccurrenceMBT(hour2, minute);
-        if (!start) return;
+        const call = nextCallFor(card2);
+        if (!call) { alert('The next date isn\'t posted yet. Please check back soon.'); return; }
+        const start = call.start;
+        const durationMin = Math.round((call.end.getTime() - call.start.getTime()) / 60000) || parseInt(card2.dataset.duration, 10) || 60;
         const ics = icsFor(btn.dataset.title, btn.dataset.description, btn.dataset.url, start, durationMin);
         const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
         const link = document.createElement('a');
