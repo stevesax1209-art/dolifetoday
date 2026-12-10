@@ -203,7 +203,7 @@ const SKIP = new Set([
   'exchange-location.html',
   'exchange-claim.html',
   'bryce-perry-communicator-awards-2026.html',
-  'digital-healthcare-platform-of-the-year-2026.html',
+  'best-global-digital-health-platform-2026.html',
   'bryce-perry-parkinsons-award-2026.html',
   'pcn-app.html',
   'inner-circle-welcome.html',
