@@ -777,6 +777,12 @@ section { padding-block: 5rem; }
 .btn-sm { min-height: 38px; padding: 0.4rem 1rem; font-size: 0.9rem; }
 .btn-lg { min-height: 56px; padding: 1rem 2.5rem; font-size: 1.1rem; }
 
+/* Long button labels pushed phones into sideways scrolling (Dec 2026). */
+@media (max-width: 480px) {
+  .btn { white-space: normal; max-width: 100%; text-align: center; }
+  .btn-lg { padding: 1rem 1.5rem; }
+}
+
 .btn-group {
   display: flex;
   flex-wrap: wrap;
